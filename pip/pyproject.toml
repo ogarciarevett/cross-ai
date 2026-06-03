@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cross-ai-cli"
+version = "0.4.0"
+description = "Pull cross-ai-template updates into a downstream repo — a thin wrapper over its scripts/update-from-template.sh (the POSIX shell is the brain)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Omar Garcia" }]
+keywords = ["cross-ai", "cross-ai-template", "agents", "template", "scaffold", "claude-code"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Code Generators",
+]
+
+[project.urls]
+Homepage = "https://github.com/ogarciarevett/cross-ai"
+Repository = "https://github.com/ogarciarevett/cross-ai"
+
+[project.scripts]
+cross-ai-cli = "cross_ai_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cross_ai_cli"]

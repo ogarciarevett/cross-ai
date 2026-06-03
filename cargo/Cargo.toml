@@ -1,0 +1,19 @@
+[package]
+name = "cross-ai-cli"
+version = "0.4.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Pull cross-ai-template updates into a downstream repo — a thin wrapper over its scripts/update-from-template.sh (the POSIX shell is the brain)."
+license = "MIT"
+repository = "https://github.com/ogarciarevett/cross-ai"
+homepage = "https://github.com/ogarciarevett/cross-ai#readme"
+keywords = ["agents", "template", "scaffold", "claude", "codegen"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "cross-ai-cli"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"
+strip = true

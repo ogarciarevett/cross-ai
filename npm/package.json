@@ -1,0 +1,39 @@
+{
+  "name": "@ogarciarevett/cross-ai-cli",
+  "version": "0.4.0",
+  "description": "Pull cross-ai-template updates into a downstream repo — a thin wrapper over its scripts/update-from-template.sh (the POSIX shell is the brain).",
+  "bin": {
+    "cross-ai-cli": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "cross-ai",
+    "cross-ai-template",
+    "agents",
+    "claude-code",
+    "codex",
+    "gemini",
+    "opencode",
+    "template",
+    "scaffold"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ogarciarevett/cross-ai.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/ogarciarevett/cross-ai#readme",
+  "bugs": {
+    "url": "https://github.com/ogarciarevett/cross-ai/issues"
+  }
+}

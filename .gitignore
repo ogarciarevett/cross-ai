@@ -1,0 +1,10 @@
+# Build artifacts — sources are committed, outputs are not.
+cargo/target/
+pip/dist/
+pip/build/
+pip/src/*.egg-info/
+__pycache__/
+node_modules/
+
+# OS / editor cruft
+.DS_Store
