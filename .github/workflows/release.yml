@@ -1,0 +1,95 @@
+name: release
+
+# Publish the wrappers to npm + crates.io + PyPI.
+#
+#   • On a GitHub Release being published → real publish; the version comes from the tag
+#     (v0.4.0 → 0.4.0), rewritten into all three manifests at publish time.
+#   • On manual run (workflow_dispatch, dry_run=true → default) → build + dry-run only, no upload.
+#     The dry run needs NO secrets, so you can validate everything before adding tokens.
+#
+# Required for real publishes:
+#   • secret NPM_TOKEN              (npm automation token)
+#   • secret CARGO_REGISTRY_TOKEN   (crates.io API token)
+#   • PyPI Trusted Publishing       (configure on PyPI; uses OIDC, no token — needs id-token:write)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and dry-run publish without uploading"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - name: Set version & publish
+        working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          IS_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -eu
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && VERSION="0.0.0-dev"
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          if [ "$IS_DRY" = "true" ]; then
+            npm publish --access public --dry-run
+          else
+            npm publish --access public
+          fi
+
+  cargo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set version & publish
+        working-directory: cargo
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          IS_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -eu
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && VERSION="0.0.0"
+          sed -i "s/^version = \".*\"/version = \"$VERSION\"/" Cargo.toml
+          if [ "$IS_DRY" = "true" ]; then
+            cargo publish --dry-run --allow-dirty
+          else
+            cargo publish --allow-dirty
+          fi
+
+  pypi:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # PyPI Trusted Publishing (OIDC) — no token needed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Set version & build
+        working-directory: pip
+        run: |
+          set -eu
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && VERSION="0.0.0.dev0"
+          sed -i "s/^version = \".*\"/version = \"$VERSION\"/" pyproject.toml
+          uv build
+      - name: Publish to PyPI
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        working-directory: pip
+        run: uv publish
