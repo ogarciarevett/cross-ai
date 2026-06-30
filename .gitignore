@@ -5,6 +5,8 @@ pip/build/
 pip/src/*.egg-info/
 __pycache__/
 node_modules/
+packages/*/dist/
+packages/*/tsconfig.tsbuildinfo
 
 # OS / editor cruft
 .DS_Store

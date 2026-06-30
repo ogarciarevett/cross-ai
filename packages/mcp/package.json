@@ -1,0 +1,13 @@
+{
+  "name": "@cross-ai/mcp",
+  "version": "0.5.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@cross-ai/core": "0.5.0"
+  }
+}

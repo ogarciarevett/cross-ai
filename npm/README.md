@@ -4,7 +4,7 @@ Pull [cross-ai-template](https://github.com/ogarciarevett/cross-ai-template) upd
 you created from it — without cloning by hand.
 
 ```sh
-npx @ogarciarevett/cross-ai-cli update     # run from inside your downstream repo
+bunx @ogarciarevett/cross-ai-cli update    # run from inside your downstream repo
 ```
 
 Thin wrapper over the template's `scripts/update-from-template.sh` (the shell script is the

@@ -6,7 +6,7 @@
 // current directory. There is NO business logic here — the shell script is the brain. This
 // only spares Node users from cloning by hand:
 //
-//   npx @ogarciarevett/cross-ai-cli update [--ref <ref>] [--with-tooling] [--dry-run] [--force]
+//   bunx @ogarciarevett/cross-ai-cli update [--ref <ref>] [--with-tooling] [--dry-run] [--force]
 //
 // Like the shell script, it NEVER pushes, commits, or touches a remote.
 const { spawnSync } = require('child_process');
@@ -18,12 +18,12 @@ const TEMPLATE_URL = 'https://github.com/ogarciarevett/cross-ai-template.git';
 
 function main() {
   const argv = process.argv.slice(2);
-  // Accept (and drop) an optional leading `update` verb: `npx ... update --dry-run`.
+  // Accept (and drop) an optional leading `update` verb: `bunx ... update --dry-run`.
   const args = argv[0] === 'update' ? argv.slice(1) : argv.slice();
 
   if (args.includes('-h') || args.includes('--help')) {
     process.stdout.write(
-      'Usage: npx @ogarciarevett/cross-ai-cli update ' +
+      'Usage: bunx @ogarciarevett/cross-ai-cli update ' +
         '[--ref <ref>] [--template <url>] [--with-tooling] [--dry-run] [--force]\n\n' +
         'Pulls generic cross-ai-template updates into the current repo. Never pushes.\n'
     );

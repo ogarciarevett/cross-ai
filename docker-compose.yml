@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: public.ecr.aws/supabase/postgres:17.6.1.106
+    environment:
+      POSTGRES_PASSWORD: cross_ai_dev
+    ports:
+      - "54329:5432"
+    volumes:
+      - cross_ai_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    image: oven/bun:1
+    working_dir: /app
+    command: sh -c "bun install --frozen-lockfile && bun run dev:server"
+    environment:
+      NODE_ENV: development
+      PORT: 3017
+      DATABASE_URL: postgres://postgres:cross_ai_dev@postgres:5432/postgres
+      CROSS_AI_BOOTSTRAP_TOKEN: dev-bootstrap-token
+    ports:
+      - "3017:3017"
+    volumes:
+      - .:/app
+      - cross_ai_node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  cross_ai_pg:
+  cross_ai_node_modules:
